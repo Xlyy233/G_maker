@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>G代码生成器</title>
+</head>
+<body>
+    <h2>G代码自动生成</h2>
+
+    起点X: <input id="xs"><br>
+    终点X: <input id="xe"><br>
+    Y: <input id="y"><br>
+    Z: <input id="z"><br>
+    主轴转速: <input id="s"><br>
+    进刀量: <input id="f"><br><br>
+
+    <button onclick="gen()">生成</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        function gen() {
+            let xs = document.getElementById("xs").value;
+            let xe = document.getElementById("xe").value;
+            let y = document.getElementById("y").value;
+            let z = document.getElementById("z").value;
+            let s = document.getElementById("s").value;
+            let f = document.getElementById("f").value;
+
+            let code = `
+%
+O0001
+
+G90 G54
+
+T0101
+
+S${s} M3
+M8
+
+G4 X1.
+
+G0 X${xs} Y${y}
+G0 Z1.5
+
+G1 Z${z} F100
+G1 X${xe} F${f}
+
+G0 Z50
+
+M5
+M9
+M30
+%`;
+
+            document.getElementById("output").innerText = code;
+        }
+    </script>
+</body>
+</html>
